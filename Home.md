@@ -1,4 +1,4 @@
-For developers of pull requests / patches
+For developers of pull requests / patches:
 
 ## How to run integration tests?
 
@@ -33,7 +33,7 @@ If the differences actually lead to an inferior result, you should modify your p
 
 Please also pay attention to the numbers - the first is the runtime of latexdiff for that test file (which obviously will be system-dependent), and the number in parentheses represents the difference in run time to the reference case. Small deviations are normal, but if a patch results in substantially longer run times, this would be a reason for concern. 
 
- 3. Finally, if you are feeling particularly helpful you should create a new test-case that shows off the ability of your patch to cope with some new special case (for those type of patches, obviously). This requires creating an old and new file. For example, if you have written a patch dealing with some special command in a package called awesome.sty, create the files ``awesome-old.tex`` and ``awesome-new.tex``. Edit ``verify`` and find the command ``set testroot= ...`` . Add ``awesome`` at the end of that list. If you want to, you can also specify options with which latexdiff should be run for that test (it will be obvious from the examples in the verify script how to do this).
+ 3. Finally, if you are feeling particularly helpful you should create a new test-case that shows off the ability of your patch to cope with some new special case (for this type of patch, obviously). This requires creating an old and new file. For example, if you have written a patch dealing with some special command in a package called awesome.sty, create the files ``awesome-old.tex`` and ``awesome-new.tex``. Edit ``verify`` and find the command ``set testroot= ...`` . Add ``awesome`` at the end of that list. If you want to, you can also specify options with which latexdiff should be run for that test (it will be obvious from the examples in the verify script how to do this).
 
 
 
