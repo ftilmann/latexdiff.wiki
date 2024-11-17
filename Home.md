@@ -1,4 +1,4 @@
-For developers of pull requests / patches:
+For developers of pull requests / patches please note that I would appreciate if you can rn integration test, and pass latexdiff through perltidy code formatter before submitting.
 
 ## How to run integration tests?
 
@@ -35,8 +35,17 @@ Please also pay attention to the numbers - the first is the runtime of latexdiff
 
  3. Finally, if you are feeling particularly helpful you should create a new test-case that shows off the ability of your patch to cope with some new special case (for this type of patch, obviously). This requires creating an old and new file. For example, if you have written a patch dealing with some special command in a package called awesome.sty, create the files ``awesome-old.tex`` and ``awesome-new.tex``. Edit ``verify`` and find the command ``set testroot= ...`` . Add ``awesome`` at the end of that list. If you want to, you can also specify options with which latexdiff should be run for that test (it will be obvious from the examples in the verify script how to do this).
 
-
-
+## Apply code formatting
+Since 1.4.0 latexdiff, latexrevise, and latexdiff-vc have unified indentation and formatting thanks to perltidy script. The .perltidyrc file is included in the git directory, so it is sufficient to run:
+```
+perltidy -b latexdiff
+```
+just prior to committing and submitting the pull request. This will modify latexdiff in place, but create a backup file latexdiff.bak just in case.  Similarly for latexdiff-vc or latexrevise, should these have been modified, obviously. 
+(The options different from default are the following:
+`
+perltidy -i=2 -l=120 --cuddled-else --noblanks-before-comments --ignore-side-comment-lengths --nooutdent-long-lines
+`)
+perltidy seems to be included in most linux repositories but do not worry too much if you don't have access. Just note this in your PR and I can post-process. 
 
 
 
